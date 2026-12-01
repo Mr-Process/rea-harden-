@@ -35,8 +35,12 @@ jobs:
         run: python3 -m pip install -r website/requirements.txt
 
       - name: Verify translation catalog parity
+        run: python3 scripts/website.py translations check
+
+      - name: Generate documentation and reject stale README translations
         run: |
-          python3 scripts/website.py translations check
+          npm run docs:generate
+          git diff --exit-code -- README.md docs/readme
 
       - name: Reject global macOS dynamic-linker overrides
         run: |
