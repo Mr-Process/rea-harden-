@@ -10,6 +10,7 @@ application code.
 - Submodule: `third_party/jadx-headless-mcp`
 - Release: `v0.8.0`
 - Commit: `2b2a560e8035169f75e3c4f1695e773f9c0eebd0`
+- JAR SHA-256: `4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372`
 - License: Apache-2.0; see the submodule's `LICENSE`.
 - Release identity: `src/android/JadxRelease.ts`.
 - REA integration: `src/android/`; no upstream patches in this version.
@@ -22,21 +23,22 @@ git submodule update --init third_party/jadx-headless-mcp
 
 Normal REA builds and installed npm packages do not require this submodule or a
 Gradle build. Supply a separately obtained JAR with `REA_JADX_MCP_JAR`; REA never
-downloads engines during an analysis operation. Only a JAR from the pinned
-source above — `github.com/1013503897/jadx-headless-mcp`, release `v0.7.1`,
-SHA-256 `6e5eacf500b64292bfb73c49797c1958f6ee44646e43e868039ae7feb573ff75`,
-as recorded in `src/android/JadxRelease.ts` — matches what REA documents;
-do not search npm for a package named `jadx-headless-mcp`: an unrelated,
-independently maintained project shares the name (and obtains an unverified
-platform binary at runtime), so an identically named install is not this JAR.
-The audited release JAR is identified by SHA-256. A caller-supplied build reporting the supported protocol
-version retains its actual digest and an unknown source revision unless its
-bytes match the audited release.
+downloads engines during an analysis operation. Only a JAR from the pinned source
+above — release `v0.8.0`, commit `2b2a560e8035169f75e3c4f1695e773f9c0eebd0`, and
+SHA-256 `4b9a01c23845c123c217840182d2b5f2c26a7ca20dec3d08810b310fc80a2372` — matches
+what REA documents. Do not search npm for a package named `jadx-headless-mcp`:
+an unrelated, independently maintained project shares the name (and obtains an
+unverified platform binary at runtime), so an identically named install is not
+this JAR.
 
-When updating: review upstream protocol and license changes, update the gitlink
-and release identity together, exercise the adapter's producer regressions, and
-run the real APK CLI/MCP lane. Never attribute modified engine bytes to the
-audited source revision.
+The audited release JAR is identified by SHA-256. A caller-supplied build reporting
+the supported protocol version retains its actual digest and an unknown source
+revision unless its bytes match the audited release.
+
+When updating: review upstream protocol and license changes, update the gitlink,
+release identity, JAR URL and expected SHA-256 together, exercise the adapter's
+producer regressions, and run the real APK CLI/MCP lane. Never attribute modified
+engine bytes to the audited source revision.
 
 ## Public APK fixture
 
